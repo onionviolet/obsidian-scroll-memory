@@ -1,0 +1,10 @@
+{
+	"id": "scroll-memory",
+	"name": "Scroll Memory",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Returns you to your last scroll position when you reopen a note. Works in both editing and reading mode.",
+	"author": "onionviolet",
+	"authorUrl": "https://github.com/onionviolet",
+	"isDesktopOnly": false
+}
