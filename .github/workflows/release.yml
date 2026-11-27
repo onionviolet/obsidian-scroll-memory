@@ -21,7 +21,15 @@ jobs:
 
       - name: Check manifest version is listed in versions.json
         run: |
-          node -e "const manifest = require('./manifest.json'); const versions = require('./versions.json'); if (!Object.prototype.hasOwnProperty.call(versions, manifest.version)) { console.error('versions.json is missing ' + manifest.version); process.exit(1); }"
+          node -e "
+            const manifest = require('./manifest.json');
+            const versions = require('./versions.json');
+            const mappedMinAppVersion = versions[manifest.version];
+            if (typeof mappedMinAppVersion !== 'string' || mappedMinAppVersion !== manifest.minAppVersion) {
+              console.error('versions.json must map ' + manifest.version + ' to ' + manifest.minAppVersion);
+              process.exit(1);
+            }
+          "
 
       - name: Check manifest version matches the tag
         run: |
